@@ -40,15 +40,17 @@ const teamMembers = [
 
 /* PASSAGGI DA FARE*/
 
-//creare una costante per agganciare il nodo html
-const rowEl = document.querySelector("div.container .row") //abbiamo agganciato il div class row figlio del div class container
+//creare una costanti per agganciare il nodo html
 
-//creamo una variabile let vuota
-let cards = ""
+const rowEl = document.querySelector("div.container .row") //abbiamo agganciato il div class 
+// row figlio del div class container
+const nomeUser=document.getElementById("nameUser")
+const roleUser=document.getElementById("roleUser")
+const emailUser=document.getElementById("emailUser")
+const fileUser=document.getElementById("fileUser")
+const formEl=document.getElementById("form")
 
-//facciamo un ciclo for sull'array
-for (let i = 0; i < teamMembers.length; i++) {
-  const member = teamMembers[i];
+function renderMemberCard (member){
   //destrutturiamo l'obj
   const{name,role,img,email}=member
   //variabile per il markup in cui incolleremo quello scritto in html
@@ -68,13 +70,49 @@ for (let i = 0; i < teamMembers.length; i++) {
 
       </div>
     </div>
-
   `
-  /* console.log(markup); */
-
-  cards+=markup
+  return markup
+}
   
+function renderTeam(teamMembers, rowEl){
+  //creamo una variabile let vuota
+  let cards = ""
+
+  //facciamo un ciclo for sull'array
+  for (let i = 0; i < teamMembers.length; i++) {
+  const member = teamMembers[i];
+
+  const markup = renderMemberCard(member)
+  cards+=markup
+
+   }
+
+   rowEl.innerHTML=cards
 }
 
-console.log(cards);
-rowEl.innerHTML=cards
+renderTeam(teamMembers,rowEl)
+
+formEl.addEventListener("submit", (e)=>{
+  e.preventDefault()
+
+  const name = nomeUser.value
+  const role = roleUser.value
+  const email = emailUser.value
+  const img = fileUser.value
+
+  const newUser = {
+    name,
+    role,
+    email,
+    img
+  }
+
+  teamMembers.push(newUser)
+
+  
+  renderTeam(teamMembers,rowEl)
+  
+  
+})
+
+
